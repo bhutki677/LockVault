@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LockVault dark Material 3 theme -->
+    <style name="Theme.LockVault" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent_1</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/card</item>
+        <item name="colorOnPrimaryContainer">@color/text</item>
+        <item name="colorSecondary">@color/accent_2</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorTertiary">@color/accent_3</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorSurface">@color/bg_1</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorSurfaceVariant">@color/bg_2</item>
+        <item name="colorOnSurfaceVariant">@color/text_dim</item>
+        <item name="colorOutline">@color/card_border</item>
+        <item name="android:colorBackground">@color/bg_0</item>
+        <item name="colorOnBackground">@color/text</item>
+        <item name="android:statusBarColor">@color/bg_0</item>
+        <item name="android:navigationBarColor">@color/bg_0</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@drawable/bg_app</item>
+    </style>
+</resources>

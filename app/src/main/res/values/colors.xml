@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LockVault brand palette (matches the site design language) -->
+    <color name="bg_0">#070A14</color>
+    <color name="bg_1">#0B1020</color>
+    <color name="bg_2">#111830</color>
+    <color name="card">#171230</color>
+    <color name="card_border">#2A2340</color>
+    <color name="text">#F3F5FB</color>
+    <color name="text_dim">#9AA3BD</color>
+    <color name="text_faint">#636C87</color>
+    <color name="accent_1">#6366F1</color>
+    <color name="accent_2">#8B5CF6</color>
+    <color name="accent_3">#D946EF</color>
+    <color name="danger">#FB7185</color>
+    <color name="ok">#34D399</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="shadow">#8B5CF6</color>
+    <color name="ic_launcher_background">#111830</color>
+</resources>

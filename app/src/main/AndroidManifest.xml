@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Track which app is in the foreground (required to auto-lock). -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- Draw the lock overlay over protected apps. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Keep the guarding service alive / restart after reboot. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Resolve the Instagram deep-link safely. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LockVault">
+
+        <!-- First-run + main dashboard. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Onboarding: create a brand-new lock (also used after reset). -->
+        <activity
+            android:name=".SetupActivity"
+            android:exported="false" />
+
+        <!-- Verify the current lock, then define a new one. -->
+        <activity
+            android:name=".ChangeLockActivity"
+            android:exported="false" />
+
+        <!-- Pick which installed apps are protected. -->
+        <activity
+            android:name=".SelectAppsActivity"
+            android:exported="false" />
+
+        <!-- Locker settings. -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <!-- Developer / About. -->
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false" />
+
+        <!-- Step-through permission granting (usage access + overlay). -->
+        <activity
+            android:name=".PermissionsActivity"
+            android:exported="false" />
+
+        <!-- Foreground guardian service that observes the foreground app and
+             overlays the lock screen when a protected app is opened. -->
+        <service
+            android:name=".lock.LockService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="app_locker" />
+        </service>
+
+        <!-- Restart the guardian service after device reboot. -->
+        <receiver
+            android:name=".lock.BootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="card_radius">22dp</dimen>
+    <dimen name="card_radius_lg">28dp</dimen>
+    <dimen name="btn_radius">16dp</dimen>
+    <dimen name="icon_size">64dp</dimen>
+    <dimen name="pin_dot">14dp</dimen>
+    <dimen name="key_pad_size">72dp</dimen>
+    <dimen name="pattern_view">280dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">16dp</dimen>
+    <dimen name="space_l">24dp</dimen>
+</resources>
