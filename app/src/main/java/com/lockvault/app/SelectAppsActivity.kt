@@ -1,5 +1,6 @@
 package com.lockvault.app
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
@@ -9,6 +10,7 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -16,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.lockvault.app.databinding.ActivitySelectAppsBinding
 import com.lockvault.app.databinding.ItemAppBinding
+import com.lockvault.app.lock.AdManager
 import com.lockvault.app.util.Prefs
 
 /**
@@ -61,7 +64,37 @@ class SelectAppsActivity : AppCompatActivity() {
             }
         })
 
+        binding.upgradeBanner.setOnClickListener {
+            startActivity(Intent(this, UpgradeActivity::class.java))
+        }
+
+        refreshProUi()
         updateSaveLabel()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshProUi()
+    }
+
+    /** Show/hide the upgrade + ad banners depending on Free/Pro state. */
+    private fun refreshProUi() {
+        val pro = Prefs.isPro()
+        binding.upgradeBanner.visibility = if (pro) View.GONE else View.VISIBLE
+        // Free tier is ad-supported; Pro is ad-free.
+        AdManager.maybeShowBanner(binding.adBanner)
+    }
+
+    /** Alert the user they've hit the free app limit and steer them to Pro. */
+    private fun showFreeLimitDialog() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.free_limit_title)
+            .setMessage(R.string.free_limit_message)
+            .setPositiveButton(R.string.upgrade) { _, _ ->
+                startActivity(Intent(this, UpgradeActivity::class.java))
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun loadApps(): List<AppItem> {
@@ -137,7 +170,13 @@ class SelectAppsActivity : AppCompatActivity() {
             )
             val checked = item.packageName in selected
             holder.vb.appSwitch.isChecked = checked
-            holder.vb.appSwitch.setOnCheckedChangeListener { _, isChecked ->
+            holder.vb.appSwitch.setOnCheckedChangeListener { btn, isChecked ->
+                // Free users can only lock up to the free limit; Pro is unlimited.
+                if (isChecked && !Prefs.canLockMoreApps(selected.size)) {
+                    btn.isChecked = false // revert the toggle so the UI stays truthful
+                    showFreeLimitDialog()
+                    return@setOnCheckedChangeListener
+                }
                 toggle(item.packageName, isChecked)
             }
         }
