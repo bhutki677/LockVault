@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gradient button with pressed + disabled states -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="#33404A55" />
+            <corners android:radius="@dimen/btn_radius" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="@color/accent_2"
+                android:centerColor="@color/accent_3"
+                android:endColor="@color/accent_3" />
+            <corners android:radius="@dimen/btn_radius" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="@color/accent_1"
+                android:centerColor="@color/accent_2"
+                android:endColor="@color/accent_3" />
+            <corners android:radius="@dimen/btn_radius" />
+        </shape>
+    </item>
+</selector>
