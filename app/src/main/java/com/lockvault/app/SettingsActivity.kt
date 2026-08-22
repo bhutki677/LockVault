@@ -3,8 +3,10 @@ package com.lockvault.app
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.lockvault.app.databinding.ActivitySettingsBinding
+import com.lockvault.app.lock.AdManager
 import com.lockvault.app.lock.LockService
 import com.lockvault.app.util.LockUtil
 import com.lockvault.app.util.Prefs
@@ -61,12 +63,26 @@ class SettingsActivity : AppCompatActivity() {
             LockUtil.openOverlaySettings(this)
         }
 
+        binding.proCard.setOnClickListener {
+            startActivity(Intent(this, UpgradeActivity::class.java))
+        }
+
         binding.resetBtn.setOnClickListener { confirmReset() }
     }
 
     override fun onResume() {
         super.onResume()
         refreshPermissionStatus()
+        refreshProUi()
+    }
+
+    /** Reflect Free/Pro state in the Pro row and ad banner. */
+    private fun refreshProUi() {
+        val pro = Prefs.isPro()
+        binding.proTitle.setText(if (pro) R.string.pro_title else R.string.upgrade_to_pro)
+        binding.proStatus.setText(if (pro) R.string.pro_status_active else R.string.pro_status_free)
+        // Free tier is ad-supported; Pro is ad-free.
+        AdManager.maybeShowBanner(binding.adBanner)
     }
 
     private fun refreshPermissionStatus() {

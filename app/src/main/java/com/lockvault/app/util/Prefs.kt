@@ -25,9 +25,14 @@ object Prefs {
     private const val KEY_PATTERN_HASH = "pattern_hash"
     private const val KEY_PATTERN_SALT = "pattern_salt"
     private const val KEY_AUTOLOCK = "autolock_delay"      // seconds (0 = immediate)
+    private const val KEY_IS_PRO = "is_pro"
+    private const val KEY_PREMIUM_THEME = "premium_theme"
 
     const val LOCK_TYPE_PIN = "pin"
     const val LOCK_TYPE_PATTERN = "pattern"
+
+    /** Number of apps a Free user may protect. Pro unlocks unlimited. */
+    const val FREE_LOCK_LIMIT = 5
 
     private lateinit var prefs: SharedPreferences
     private lateinit var lockedPrefs: SharedPreferences
@@ -101,6 +106,37 @@ object Prefs {
     fun setAutolockDelay(seconds: Int) {
         prefs.edit().putInt(KEY_AUTOLOCK, seconds.coerceAtLeast(0)).apply()
     }
+
+    // ---- Free / Pro (freemium) ------------------------------------------
+    /**
+     * Whether the user owns LockVault Pro. Defaults to false (Free).
+     * Persisted so it survives app restarts. Currently only set (as a
+     * simulation) by [com.lockvault.app.billing.BillingManager]; real Play
+     * Billing will drive this once owner credentials exist.
+     */
+    fun isPro(): Boolean = prefs.getBoolean(KEY_IS_PRO, false)
+
+    fun setPro(pro: Boolean) {
+        prefs.edit().putBoolean(KEY_IS_PRO, pro).apply()
+    }
+
+    /** How many apps a Free user may lock. Pro is unlimited. */
+    fun freeLockLimit(): Int = FREE_LOCK_LIMIT
+
+    /**
+     * True if the user may lock one more app given how many are currently
+     * locked (Pro = always allowed; Free = must stay under the limit).
+     */
+    fun canLockMoreApps(currentLockedCount: Int): Boolean =
+        isPro() || currentLockedCount < freeLockLimit()
+
+    /**
+     * Premium themes are a Pro feature. Theme selection/actual theming is not
+     * wired up yet — this flag exists so gating code can query it. Returns
+     * isPro() for now; a real theme picker would consult a stored choice and
+     * only expose the premium set to Pro users.
+     */
+    fun isPremiumThemesEnabled(): Boolean = isPro()
 
     // ---- Locked apps -----------------------------------------------------
     fun getLockedApps(): MutableSet<String> =

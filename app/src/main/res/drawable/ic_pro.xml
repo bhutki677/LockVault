@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple crown icon used for the Pro brand / upgrade entry points -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <path android:fillColor="@android:color/white"
+        android:pathData="M3,5 L7,10 L12,5 L17,10 L21,5 L19,18.5 L5,18.5 Z M5,20.5 L19,20.5 L19,22 L5,22 Z" />
+</vector>

@@ -69,6 +69,11 @@
             android:name=".PermissionsActivity"
             android:exported="false" />
 
+        <!-- LockVault Pro upgrade / one-time purchase. -->
+        <activity
+            android:name=".UpgradeActivity"
+            android:exported="false" />
+
         <!-- Foreground guardian service that observes the foreground app and
              overlays the lock screen when a protected app is opened. -->
         <service

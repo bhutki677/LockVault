@@ -92,6 +92,29 @@
     <string name="done">Done</string>
     <string name="search_placeholder">Search apps</string>
 
+    <!-- Free / Pro (freemium) -->
+    <string name="upgrade_to_pro">Upgrade to Pro</string>
+    <string name="upgrade">Upgrade</string>
+    <string name="upgrade_banner_desc">Lock unlimited apps. One-time purchase.</string>
+    <string name="pro_entry_desc">Unlimited apps, no ads, premium themes</string>
+    <string name="pro_title">LockVault Pro</string>
+    <string name="pro_subtitle">One-time purchase. Yours forever.</string>
+    <string name="pro_price">One-time purchase</string>
+    <string name="pro_benefits_title">Everything included</string>
+    <string name="pro_benefit_unlimited">Unlimited apps</string>
+    <string name="pro_benefit_no_ads">No ads</string>
+    <string name="pro_benefit_themes">Premium themes</string>
+    <string name="pro_benefit_extra">Extra features</string>
+    <string name="get_pro">Get Pro</string>
+    <string name="restore_purchases">Restore purchases</string>
+    <string name="you_are_pro">You\'re Pro ✓</string>
+    <string name="you_are_pro_desc">Thanks for supporting LockVault!</string>
+    <string name="free_limit_title">Free plan limit reached</string>
+    <string name="free_limit_message">You\'ve reached the free limit. Upgrade to LockVault Pro to lock unlimited apps.</string>
+    <string name="pro_status_free">Free plan — up to 5 apps</string>
+    <string name="pro_status_active">Active</string>
+    <string name="ad_placeholder">Ad placeholder — AdMob will be wired here for the Free tier</string>
+
     <!-- Misc -->
     <string name="enabled">Enabled</string>
     <string name="disabled">Disabled</string>

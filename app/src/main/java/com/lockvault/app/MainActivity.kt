@@ -82,6 +82,9 @@ class MainActivity : AppCompatActivity() {
         addMenu(R.drawable.ic_lock, R.string.change_lock, R.string.lock_type_desc) {
             startActivity(Intent(this, ChangeLockActivity::class.java))
         }
+        addMenu(R.drawable.ic_pro, R.string.pro_title, R.string.pro_entry_desc) {
+            startActivity(Intent(this, UpgradeActivity::class.java))
+        }
         addMenu(R.drawable.ic_about, R.string.about_developer, R.string.developer_handle) {
             startActivity(Intent(this, AboutActivity::class.java))
         }
